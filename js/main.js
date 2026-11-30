@@ -86,7 +86,7 @@
     canvas.setAttribute("aria-hidden", "true");
     fig.append(canvas);
     const ctx = canvas.getContext("2d");
-    let col = null, out = null, x = 0, y = 0, r = 0, target = 0, raf = 0, inside = false;
+    let col = null, out = null, x = 0, y = 0, r = 0, target = 0, raf = 0, inside = false, decoding = null, decoded = false;
     const R = () => col.iw * 0.55; // full blob radius, in canvas pixels
 
     // Beam colour at a point given in photo pixels, or null. `t` runs across
@@ -159,7 +159,14 @@
     // Listen on the window: the hover area includes the bleed around the photo.
     function move(e) {
       if (e.pointerType === "touch" && e.type !== "pointerdown" && !inside) return;
-      if (!col) { try { prepare(); } catch { return; } }
+      // Only copy the photo once it has fully loaded and decoded: a pointer can
+      // move while it's still coming in, and undecoded rows would copy as black.
+      if (!col) {
+        if (!img.complete || !img.naturalWidth) return;
+        if (!decoding) decoding = img.decode().catch(() => {}).then(() => { decoded = true; });
+        if (!decoded) return;
+        try { prepare(); } catch { return; }
+      }
       const b = canvas.getBoundingClientRect();
       const over = e.clientX >= b.left && e.clientX < b.right && e.clientY >= b.top && e.clientY < b.bottom;
       if (!over) { if (inside) { inside = false; target = 0; } return; }

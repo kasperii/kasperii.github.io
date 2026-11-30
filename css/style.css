@@ -75,7 +75,7 @@ body:not(.home)::before {
 .links a:hover { border-bottom-color: var(--ink); }
 
 /* ---- shared chrome for sub-views ---------------------------------------- */
-.crumb { position: relative; z-index: 11; margin: 0; padding: 25px var(--gutter) 0 calc(var(--gutter) + 44px); color: var(--ink); }
+.crumb { margin: 0; padding: 25px var(--gutter) 0 calc(var(--gutter) + 44px); color: var(--ink); }
 #view:not([data-view="home"]) { padding-bottom: 14vh; }
 
 /* ---- projects ----------------------------------------------------------- */

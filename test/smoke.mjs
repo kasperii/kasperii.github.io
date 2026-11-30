@@ -189,6 +189,24 @@ await check("old /#section-… links land on the Projects view", async () => {
   assert(r.path === "/projects/" && r.hash === "#section-xr" && Math.abs(r.top - 64) < 30, JSON.stringify(r));
 });
 
+// a.click() ignores what's painted on top; this asks what a real pointer would hit.
+await check("logo is clickable (nothing covers it) on every view, at top and scrolled", async () => {
+  const bad = [];
+  for (const p of ["", "projects/", "work/kintsugi-vr/", "timeline/", "publications/", "speaking/"]) {
+    await goto(p, 1200);
+    for (const y of [0, 400]) {
+      const hit = await run(async (y) => {
+        scrollTo(0, y); await new Promise((r) => setTimeout(r, 150));
+        const b = document.querySelector(".logo").getBoundingClientRect();
+        const el = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+        return el && el.closest(".logo") ? null : (el ? el.tagName.toLowerCase() + "." + el.className : "nothing");
+      }, y);
+      if (hit) bad.push(`/${p} at scroll ${y}: covered by ${hit}`);
+    }
+  }
+  assert(bad.length === 0, bad.join("; "));
+});
+
 await check("landing page fits one screen without scrolling", async () => {
   const bad = [];
   for (const [w, h, m] of [[1440, 900], [1280, 720], [390, 844, true], [375, 667, true]]) {
