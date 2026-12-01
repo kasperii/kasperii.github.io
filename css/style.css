@@ -68,9 +68,9 @@ body:not(.home)::before {
 .name { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.1; letter-spacing: .02em; margin: 0 0 .55rem; }
 .roles { margin: 0 0 -.2rem; }
 .intro { margin: clamp(1.1rem, 4vh, 2.2rem) 0 clamp(1rem, 3.5vh, 1.8rem); font-size: clamp(.84rem, .5rem + .8vh, 1.05rem); line-height: 1.6; text-wrap: pretty; }
-.links { font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .05em; }
-.links ul { display: flex; flex-wrap: wrap; gap: .3rem .6rem; }
-.links li:not(:last-child)::after { content: "·"; margin-left: .6rem; color: var(--muted); }
+.links { font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .04em; }
+.links ul { display: flex; flex-wrap: wrap; gap: .3rem .5rem; }
+.links li:not(:last-child)::after { content: "·"; margin-left: .5rem; color: var(--muted); }
 .links a { text-decoration: none; border-bottom: 1px solid transparent; }
 .links a:hover { border-bottom-color: var(--ink); }
 

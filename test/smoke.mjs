@@ -95,7 +95,7 @@ await check("home: fonts, name in Urbscape, portrait, link row", async () => {
   assert(/Urbscape/.test(r.nameFont), "name font " + r.nameFont);
   assert(/grayscale/.test(r.bw), "portrait not black and white");
   assert(Math.abs(r.portraitRatio - 1.47) < 0.05, "portrait is distorted, ratio " + r.portraitRatio);
-  assert(r.links.join() === "Projects,Timeline,Publications,Speaking,Email", "links: " + r.links);
+  assert(r.links.join() === "Projects,Timeline,Publications,Speaking,Workbench,Email", "links: " + r.links);
   return `portrait ratio ${r.portraitRatio}`;
 });
 await shot("home-desktop");
